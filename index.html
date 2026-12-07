@@ -1,1 +1,45 @@
-<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#101529"><title>JinGui Quest · Golden Scrolls</title><link rel="stylesheet" href="style.css"></head><body><header><button class="brand" data-go="home"><span class="sigil">金</span><span>JIN GUI QUEST<small>GOLDEN SCROLLS · 金匮秘卷</small></span></button><div class="wallet"><span>✦ <b id="xp">0</b> XP</span><span>◆ <b id="gem">0</b></span></div></header><main id="main"></main><nav id="nav"><button data-go="home"><i>⌂</i>หน้าหลัก</button><button data-go="map"><i>◇</i>แผนที่</button><button data-go="train"><i>⚔</i>สนามฝึก</button><button data-go="review"><i>✧</i>ทบทวน</button><button data-go="profile"><i>☰</i>บันทึก</button></nav><div id="toast" role="status"></div><script src="data.js"></script><script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a2628">
+<meta name="description" content="สำนักเมฆคราม เกมฝึกเขียน 金匮要略 จากความจำตามชีท 12 บท 23 บทบัญญัติ">
+<meta property="og:title" content="JinGui Quest · สำนักเมฆคราม">
+<meta property="og:description" content="ฝึกเขียนจากความจำ 12 บท 23 ข้อตามชีท บนแผนที่เกาะลอยสามมิติ">
+<title>JinGui Quest · สำนักเมฆคราม</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230c2f30'/%3E%3Cpath d='m16 3 13 13-13 13L3 16z' fill='none' stroke='%23e8c581'/%3E%3Cpath d='m8 17 8-7 8 7h-3v6H11v-6zm5-1v5h6v-5z' fill='%23e8c581'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<script defer src="corpus.js"></script>
+<script defer src="diorama.js"></script>
+<script defer src="game.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">ข้ามไปเนื้อหา</a>
+<svg aria-hidden="true" class="sprite" xmlns="http://www.w3.org/2000/svg"><defs>
+<symbol id="i-temple" viewBox="0 0 40 40"><path d="M20 3v4m-9 9c4-1 7-5 9-8 2 3 5 7 9 8m-17 0h16m-23 8c6-1 11-4 15-9 4 5 9 8 15 9m-27 0h24M11 26v7m6-7v7m6-7v7m6-7v7M7 34h26m-30 3h34"/></symbol>
+<symbol id="i-map" viewBox="0 0 24 24"><path d="m3 5 5.5-2 7 2.5L21 3.7v15.1L15.5 21l-7-2.5L3 20.5zm5.5-2v15.5m7-13v15.4"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 10.5v10h14v-10m-10 10v-7h6v7"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5c-2-2-5-2.5-9-1v15c4-1.5 7-1 9 1 2-2 5-2.5 9-1V4c-4-1.5-7-1-9 1Zm0 0v15"/></symbol>
+<symbol id="i-brush" viewBox="0 0 24 24"><path d="m8.5 15 9.9-11a2 2 0 1 1 2.9 2.8L11 17m-2.5-2c-2.2-1.1-4.4 1.2-4.4 3 .1 1.8-1.4 2.9-2.1 3.4 4.3.5 7.8.1 8.8-3.6z"/></symbol>
+<symbol id="i-gem" viewBox="0 0 24 24"><path d="M7 3h10l5 7-10 11L2 10Zm-5 7h20m-10 11L8 10l4-7 4 7z"/></symbol>
+<symbol id="i-swords" viewBox="0 0 24 24"><path d="m3 3 4 .7 12 12-2.6 2.6L4 7Zm10.7 15.5 6-6m-2 5 3 3m.3-17.5-4 .7-4.6 4.6m-3.2 6.4-2.6 2.6-2.6-2.6 2.6-2.6m-4.8.4 6 6m-5.5 1.6 3-3"/></symbol>
+<symbol id="i-scroll" viewBox="0 0 24 24"><path d="M7.2 20a3 3 0 0 1-3-3V5.3a2.5 2.5 0 0 1 5 0V7H6m.8-4.2H18a2.5 2.5 0 0 1 2.5 2.5V7H18v10.1a2.9 2.9 0 0 1-3 2.9H7.2ZM10 10h5m-5 3h4"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 2.8 6.1 6.7.9-4.8 4.8 1.2 6.7-5.9-3.2-5.9 3.2 1.2-6.7L2.5 9l6.7-.9z"/></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V3m0 1c5-3 9 4 15 0v10c-6 4-10-3-15 0"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.5c2.7 2.2 5.4 3 8 3.4v5.6c0 4.7-4.1 8.5-8 10-3.9-1.5-8-5.3-8-10V5.9c2.6-.4 5.3-1.2 8-3.4Zm-3.5 9.6 2.2 2.2 4.8-5"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12 5 5 10-11"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></symbol>
+<symbol id="i-keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M5 9h1m3 0h1m3 0h1m3 0h1M5 12h1m3 0h1m3 0h1m3 0h1M8 15h8"/></symbol>
+<symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 19V5m0 14h18M6 15l4-5 4 2 6-8"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24"><path d="M4 19C.5 10 10 4 21 3c0 12-7 20-16 16m0 0 11-10"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 21 3.4 12.2C-1.7 6.6 6 0 12 6.6 18 0 25.7 6.7 20.6 12.2z"/></symbol>
+</defs></svg>
+<header id="top"></header>
+<main id="main" tabindex="-1"></main>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="sheet"><div id="sheetbody"></div></dialog>
+<noscript>กรุณาเปิด JavaScript เพื่อเล่นเกมฝึกเขียนคัมภีร์จินกุ้ย</noscript>
+</body>
+</html>
